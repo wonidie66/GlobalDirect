@@ -2,6 +2,7 @@
 rule-providers:
   proxy-exceptions:
     type: http
+    proxy: PROXY
     behavior: domain
     format: text
     path: ./rules/GlobalDirect/ProxyExceptions.list
@@ -9,6 +10,7 @@ rule-providers:
     interval: 86400
   direct:
     type: http
+    proxy: PROXY
     behavior: domain
     format: text
     path: ./rules/GlobalDirect/Direct.list
@@ -16,6 +18,7 @@ rule-providers:
     interval: 86400
   china-ip:
     type: http
+    proxy: PROXY
     behavior: ipcidr
     format: text
     path: ./rules/GlobalDirect/ChinaIP.list

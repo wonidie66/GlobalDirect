@@ -1,0 +1,39 @@
+# Merge with your existing configuration. Replace PROXY with your proxy group.
+rule-providers:
+  proxy-exceptions:
+    type: http
+    behavior: domain
+    format: text
+    path: ./rules/GlobalDirect/ProxyExceptions.list
+    url: https://raw.githubusercontent.com/wonidie66/GlobalDirect/main/ProxyExceptions.list
+    interval: 86400
+  direct:
+    type: http
+    behavior: domain
+    format: text
+    path: ./rules/GlobalDirect/Direct.list
+    url: https://raw.githubusercontent.com/wonidie66/GlobalDirect/main/Direct.list
+    interval: 86400
+  china-ip:
+    type: http
+    behavior: ipcidr
+    format: text
+    path: ./rules/GlobalDirect/ChinaIP.list
+    url: https://raw.githubusercontent.com/wonidie66/GlobalDirect/main/ChinaIP.list
+    interval: 86400
+rules:
+  - DOMAIN-SUFFIX,localhost,DIRECT
+  - DOMAIN-SUFFIX,local,DIRECT
+  - DOMAIN-SUFFIX,lan,DIRECT
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
+  - IP-CIDR6,::1/128,DIRECT,no-resolve
+  - IP-CIDR6,fc00::/7,DIRECT,no-resolve
+  - IP-CIDR6,fe80::/10,DIRECT,no-resolve
+  - RULE-SET,proxy-exceptions,PROXY
+  - RULE-SET,direct,DIRECT
+  - RULE-SET,china-ip,DIRECT,no-resolve
+  - MATCH,PROXY

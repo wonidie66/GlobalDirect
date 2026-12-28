@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['*.py', 'pilot.txt', '.github/workflows/update.yml']
+    paths: ['*.py', 'pilot.txt', 'domestic.txt', 'exceptions.txt', '.github/workflows/update.yml']
 
 permissions:
   contents: write
@@ -25,13 +25,14 @@ jobs:
         run: |
           set -euo pipefail
           python3 build.py --refresh || (sleep 15 && python3 build.py --refresh)
+          python3 mainland.py --refresh || (sleep 15 && python3 mainland.py --refresh)
           python3 -m unittest -v
-          wc -l GlobalDirect.list GlobalDownload.list GlobalOptional.list review.csv >> "$GITHUB_STEP_SUMMARY"
+          wc -l Direct.list ProxyExceptions.list ChinaIP.list GlobalDirect.list GlobalDownload.list GlobalOptional.list review.csv >> "$GITHUB_STEP_SUMMARY"
       - name: Commit changed rules
         shell: bash
         run: |
           set -euo pipefail
-          git add GlobalDirect.list GlobalDownload.list GlobalOptional.list review.csv counts.tsv skipped.txt sources.json LICENSE.fel LICENSE.v2
+          git add Direct.list ProxyExceptions.list ChinaIP.list GlobalDirect.list GlobalDownload.list GlobalOptional.list review.csv counts.tsv skipped.txt sources.json LICENSE.fel LICENSE.v2
           if git diff --cached --quiet; then
             echo 'No changes'
             exit 0

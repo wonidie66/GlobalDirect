@@ -1,0 +1,46 @@
+# Apple 系统、应用与开发工具
+adcdownload.apple.com
+download.developer.apple.com
+mesu.apple.com
+oscdn.apple.com
+swcdn.apple.com
+swdist.apple.com
+swscan.apple.com
+updates.cdn-apple.com
+updates-http.cdn-apple.com
+appldnld.apple.com
+cds.apple.com
+cdsassets.apple.com
+iosapps.itunes.apple.com
+osxapps.itunes.apple.com
+# Windows、Office 和 Surface
+dl.delivery.mp.microsoft.com
+tlu.dl.delivery.mp.microsoft.com
+download.windowsupdate.com
+download.microsoft.com
+officecdn.microsoft.com
+b.c2r.ts.cdn.office.net
+f.c2r.ts.cdn.office.net
+software.download.prss.microsoft.com
+surface.download.prss.microsoft.com
+surface.downloads.prss.microsoft.com
+osrelease.download.prss.microsoft.com
+# NVIDIA
+cn.download.nvidia.com
+# 游戏分发
+dl.steam.clngaa.com
+st.dl.eccdnx.com
+st.dl.bscstorage.net
+st.dl.pinyuncloud.com
+alibaba.cdn.steampipe.steamcontent.com
+cdn-ali.content.steamchina.com
+cdn-ws.content.steamchina.com
+cdn-qc.content.steamchina.com
+epicgames-download1-1251447533.file.myqcloud.com
+uplaypc-s-ubisoft.cdn.ubionline.com.cn
+blzdist-phx.necdn.leihuo.netease.com
+blzdist-wow.necdn.leihuo.netease.com
+blzdist-hs.necdn.leihuo.netease.com
+blzdist-di.necdn.leihuo.netease.com
+blzdist-ow.necdn.leihuo.netease.com
+blzdist-d3.necdn.leihuo.netease.com

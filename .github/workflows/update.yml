@@ -1,0 +1,42 @@
+name: Update rules
+on:
+  schedule:
+    - cron: '23 20 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['*.py', 'pilot.txt', '.github/workflows/update.yml']
+
+permissions:
+  contents: write
+concurrency:
+  group: update-main
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Refresh and validate
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 build.py --refresh || (sleep 15 && python3 build.py --refresh)
+          python3 -m unittest -v
+          wc -l GlobalDirect.list GlobalDownload.list review.csv >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit changed rules
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add GlobalDirect.list GlobalDownload.list review.csv counts.tsv skipped.txt sources.json LICENSE.fel LICENSE.v2
+          if git diff --cached --quiet; then
+            echo 'No changes'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m '自动同步并去重上游规则'
+          git push origin HEAD:main

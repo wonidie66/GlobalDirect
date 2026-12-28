@@ -1,4 +1,4 @@
-"""Build exact-host pilot rules and a separate review inventory. Python 3.10+."""
+"""Build direct rules and a separate review inventory. Python 3.10+."""
 import collections
 import csv
 import json
@@ -7,6 +7,7 @@ import re
 import sys
 import urllib.request
 import zipfile
+from policy import ACCELERATED, classify
 
 ROOT = Path(__file__).resolve().parent
 REPOS = {'v2': 'v2fly/domain-list-community', 'fel': 'felixonmars/dnsmasq-china-list'}
@@ -83,17 +84,39 @@ def build(refresh):
                         raise ValueError(row)
                     data[name].add('fel/' + filename)
                     counts['fel/' + filename] += 1
+            filename = 'accelerated-domains.china.conf'
+            accelerated = set(re.findall(r'^server=/([^/]+)/', z.read(prefix + filename).decode().lower(), re.M))
+            if len(accelerated) < 50000:
+                raise ValueError('Unexpected accelerated list shrinkage')
+            for name in sorted(ACCELERATED & accelerated):
+                data[name].add('fel/' + filename)
+                counts['fel/' + filename] += 1
     pilot, downloads = select(data, tagged, lines((ROOT / 'pilot.txt').read_text(encoding='utf-8')))
     if len(tagged) < 800 or len(pilot) < 30 or any(
             counts['fel/' + k + '.china.conf'] < 50 for k in ('apple', 'google')):
         raise ValueError('Unexpected source shrinkage. Inspect upstream before publishing.')
+    exact, suffix, optional = classify(data, downloads)
+    if len(exact) < 150 or len(suffix) < 20:
+        raise ValueError('Unexpected drop in direct rules')
+    def status(name):
+        if name in suffix:
+            return 'suffix'
+        if name in exact:
+            return 'direct'
+        if any(name.endswith('.' + s) for s in suffix):
+            return 'covered'
+        return 'optional' if name in optional else 'review'
     with (ROOT / 'review.csv').open('w', encoding='utf-8', newline='') as out:
         writer = csv.writer(out,lineterminator='\n')
         writer.writerow(['host','status','cn_suffix','sources'])
         for name in sorted(data):
-            writer.writerow([name,'pilot' if name in pilot else 'review',
+            writer.writerow([name,status(name),
                              int(name.endswith('.cn')), '|'.join(sorted(data[name]))])
-    put('GlobalDirect.list', ''.join('DOMAIN,' + h + '\n' for h in sorted(pilot)))
+    put('GlobalDirect.list', ''.join('DOMAIN,' + h + '\n' for h in sorted(exact)) +
+        ''.join('DOMAIN-SUFFIX,' + h + '\n' for h in sorted(suffix)))
+    put('GlobalOptional.list', ''.join('DOMAIN,' + h + '\n' for h in sorted(optional)))
+    print('Exact',len(exact),'suffix',len(suffix),'optional',len(optional),
+          'non-cn direct',sum(not h.endswith('.cn') for h in exact))
     put('GlobalDownload.list', ''.join('DOMAIN,' + h + '\n' for h in sorted(downloads)))
     put('skipped.txt', '\n'.join(skipped) + '\n')
     put('counts.tsv', 'source\trows\n' + ''.join(f'{k}\t{v}\n' for k,v in counts.most_common()))

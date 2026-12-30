@@ -1,5 +1,5 @@
 source	rows
-v2/apple	204
+v2/apple	205
 fel/apple.china.conf	165
 v2/google	112
 fel/google.china.conf	112
@@ -76,6 +76,7 @@ v2/nurofen	2
 v2/primevideo	2
 v2/rb	2
 v2/riot	2
+v2/roborock	2
 v2/shopee	2
 v2/strepsils	2
 v2/swift	2
@@ -94,6 +95,7 @@ v2/bluearchive	1
 v2/booking	1
 v2/calgoncarbon	1
 v2/category-companies	1
+v2/category-container	1
 v2/dettol	1
 v2/disney	1
 v2/duolingo	1

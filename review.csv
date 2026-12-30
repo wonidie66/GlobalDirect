@@ -188,7 +188,7 @@ azure-dns.cn,review,1,v2/azure:domain
 azure-mobile.cn,review,1,v2/azure:domain
 azure.cn,review,1,v2/azure:domain
 azurecr-test.cn,review,1,v2/azure:domain
-azurecr.cn,review,1,v2/azure:domain
+azurecr.cn,review,1,v2/azure:domain|v2/category-container:domain
 azurehdinsight.cn,review,1,v2/azure:domain
 azureiotsuite.cn,review,1,v2/azure:domain
 azuremigrate.download.prss.microsoft.com,direct,0,v2/microsoft:full
@@ -390,6 +390,7 @@ dellmobile.cn,review,1,v2/dell:domain
 delltechnologies.com.cn,suffix,1,v2/dell:domain
 dettol.com.cn,review,1,v2/dettol:domain
 developer.microsoft.com,direct,0,v2/microsoft:full
+device-config.pcms.apple.com,review,0,v2/apple:full
 devimages-cdn.apple.com,direct,0,fel/apple.china.conf|v2/apple:full
 devstreaming-cdn.apple.com,direct,0,fel/apple.china.conf|v2/apple:full
 dg-meta.video.google.com,review,0,fel/google.china.conf|v2/google:full
@@ -973,6 +974,8 @@ redirector.xn--ngstr-lra8j.com,review,0,fel/google.china.conf|v2/google:full
 refresh-bkg.activation-v2.kaspersky.com,review,0,v2/kaspersky:full
 researchkit.cn,review,1,v2/apple-dev:domain
 researchkit.com.cn,review,1,v2/apple-dev:domain
+roborock.cn,review,1,v2/roborock:domain
+rockrobo.cn,review,1,v2/roborock:domain
 route53.cn,review,1,v2/aws-cn:domain
 rpglogs.cn,review,1,v2/fflogs:domain
 rsm.download.prss.microsoft.com,direct,0,v2/microsoft:full

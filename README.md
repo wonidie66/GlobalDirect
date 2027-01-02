@@ -39,3 +39,15 @@ python build.py --refresh
 python mainland.py --refresh
 python -m unittest -v
 ~~~
+
+## 客户端直连下载 MRS
+
+每日更新时用 Mihomo v1.19.29 编译并回读比对。三个文件按以下顺序引用，更新周期建议 86400 秒。替换下载源时保留文件名。校验值在 [SHA256SUMS](mrs/SHA256SUMS)。
+
+| 文件 | behavior | 策略 |
+| --- | --- | --- |
+| [ProxyExceptions.mrs](mrs/ProxyExceptions.mrs) | domain | 节点选择 |
+| [Direct.mrs](mrs/Direct.mrs) | domain | DIRECT |
+| [ChinaIP.mrs](mrs/ChinaIP.mrs) | ipcidr | DIRECT，no-resolve |
+
+例如 https://cdn.jsdelivr.net/gh/wonidie66/GlobalDirect@main/mrs/Direct.mrs 。请根据实际网络选择下载源，分支缓存可能滞后。配置中使用 type 为 http、format 为 mrs 的 rule-providers，下载走 DIRECT，最后用 MATCH 交给代理组。仅适用于支持 MRS 的客户端。

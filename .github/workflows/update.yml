@@ -28,11 +28,22 @@ jobs:
           python3 mainland.py --refresh || (sleep 15 && python3 mainland.py --refresh)
           python3 -m unittest -v
           wc -l Direct.list ProxyExceptions.list ChinaIP.list GlobalDirect.list GlobalDownload.list GlobalOptional.list review.csv >> "$GITHUB_STEP_SUMMARY"
+      - name: Compile and round-trip MRS
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://github.com/MetaCubeX/mihomo/releases/download/v1.19.29/mihomo-linux-amd64-compatible-v1.19.29.gz -o "$RUNNER_TEMP/core.gz"
+          cd "$RUNNER_TEMP"
+          echo '5612e698e96c8b8ad15abc4c0a4f098eba9234354b4f248cb97f2528e215b094  core.gz' | sha256sum -c -
+          gzip -dc core.gz > mihomo
+          chmod +x mihomo
+          cd "$GITHUB_WORKSPACE"
+          python3 mrs.py "$RUNNER_TEMP/mihomo" >> "$GITHUB_STEP_SUMMARY"
       - name: Commit changed rules
         shell: bash
         run: |
           set -euo pipefail
-          git add Direct.list ProxyExceptions.list ChinaIP.list GlobalDirect.list GlobalDownload.list GlobalOptional.list review.csv counts.tsv skipped.txt sources.json LICENSE.fel LICENSE.v2
+          git add mrs Direct.list ProxyExceptions.list ChinaIP.list GlobalDirect.list GlobalDownload.list GlobalOptional.list review.csv counts.tsv skipped.txt sources.json LICENSE.fel LICENSE.v2
           if git diff --cached --quiet; then
             echo 'No changes'
             exit 0
